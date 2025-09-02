@@ -60,7 +60,7 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
             return `
               <a href="${item.path}" 
                  hx-get="${item.path}" 
-                 hx-target="#main-area" 
+                 hx-target="#app-container" 
                  hx-push-url="true"
                  hx-swap="innerHTML"
                  class="group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium 
@@ -111,12 +111,18 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
           </h3>
           <div class="space-y-1">
             <button class="w-full flex items-center gap-3 px-4 py-2 text-sm text-text-secondary 
-                          hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200">
+                          hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200"
+                    hx-get="/blog"
+                    hx-target="#app-container"
+                    hx-push-url="true">
               <span>➕</span>
               <span>New Post</span>
             </button>
             <button class="w-full flex items-center gap-3 px-4 py-2 text-sm text-text-secondary 
-                          hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200">
+                          hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200"
+                    hx-get="/jamcontrol"
+                    hx-target="#app-container"
+                    hx-push-url="true">
               <span>🎤</span>
               <span>Start Event</span>
             </button>

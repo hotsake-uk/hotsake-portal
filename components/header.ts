@@ -37,7 +37,7 @@ export function Header({ title, subtitle, breadcrumbs = [], actions = [] }: Head
                 ${crumb.path ? `
                   <a href="${crumb.path}" 
                      hx-get="${crumb.path}" 
-                     hx-target="#content" 
+                     hx-target="#app-container" 
                      hx-push-url="true"
                      class="hover:text-text-primary transition-colors">
                     ${crumb.label}

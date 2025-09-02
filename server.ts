@@ -1,5 +1,5 @@
 import { htmlDocument } from './lib/template';
-import { DashboardLayout, MainContent } from './components/layout';
+import { DashboardLayout, AppContent } from './components/layout';
 import { Sidebar } from './components/sidebar';
 import { Header } from './components/header';
 import { getRoute } from './routes';
@@ -57,7 +57,8 @@ class Router {
     // Render the route content
     const routeContent = route.render();
     
-    // Build the header
+    // Build the components
+    const sidebar = Sidebar({ currentPath });
     const header = Header({ 
       title: route.title,
       subtitle: route.subtitle,
@@ -65,8 +66,9 @@ class Router {
     });
     
     if (isHtmx) {
-      // Return header + content for HTMX requests
-      const partialContent = MainContent({
+      // Return sidebar + header + content for HTMX requests
+      const partialContent = AppContent({
+        sidebar,
         header,
         content: routeContent
       });
@@ -77,7 +79,7 @@ class Router {
     
     // Return full page for regular requests
     const content = DashboardLayout({
-      sidebar: Sidebar({ currentPath }),
+      sidebar,
       header,
       content: routeContent
     });
