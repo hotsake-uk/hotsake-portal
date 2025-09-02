@@ -66,8 +66,8 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
                  class="group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium 
                         transition-all duration-200 relative overflow-hidden
                         ${isActive 
-                          ? 'bg-gradient-to-r from-accent-primary/10 to-accent-secondary/10 text-text-primary shadow-sm border border-accent-primary/20' 
-                          : 'text-text-secondary hover:text-text-primary hover:bg-hover/70 border border-transparent'
+                          ? 'bg-gradient-to-r from-accent-primary/10 to-accent-secondary/10 text-text-primary shadow-sm' 
+                          : 'text-text-secondary hover:text-text-primary hover:bg-hover/70'
                         }">
                 <!-- Active indicator bar -->
                 ${isActive ? `
@@ -114,6 +114,7 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
                           hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200"
                     hx-get="/blog"
                     hx-target="#app-container"
+                    hx-swap="innerHTML"
                     hx-push-url="true">
               <span>➕</span>
               <span>New Post</span>
@@ -122,6 +123,7 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
                           hover:text-text-primary hover:bg-hover/50 rounded-lg transition-all duration-200"
                     hx-get="/jamcontrol"
                     hx-target="#app-container"
+                    hx-swap="innerHTML"
                     hx-push-url="true">
               <span>🎤</span>
               <span>Start Event</span>
