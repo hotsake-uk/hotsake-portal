@@ -60,8 +60,9 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
             return `
               <a href="${item.path}" 
                  hx-get="${item.path}" 
-                 hx-target="#content" 
+                 hx-target="#main-area" 
                  hx-push-url="true"
+                 hx-swap="innerHTML"
                  class="group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium 
                         transition-all duration-200 relative overflow-hidden
                         ${isActive 
