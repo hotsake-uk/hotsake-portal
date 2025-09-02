@@ -1,5 +1,5 @@
 /**
- * Card components with theme support
+ * Card components with inverted theme colors
  */
 
 export interface CardProps {
@@ -18,7 +18,7 @@ export interface CardAction {
 }
 
 /**
- * Elegant card component with theme support
+ * Elegant card component with paper background
  */
 export function Card({ title, content, className = '', actions = [] }: CardProps): string {
   const htmxAttrString = (attrs?: Record<string, string>) => {
@@ -29,7 +29,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
   };
 
   return `
-    <div class="bg-theme-accent border border-theme-faded-ink/20 rounded-lg p-6 transition-colors duration-300 ${className}">
+    <div class="bg-theme-paper border border-theme-faded-ink/20 rounded-lg p-6 transition-colors duration-300 ${className}">
       <h3 class="text-lg font-semibold text-theme-ink mb-3">${title}</h3>
       <div class="text-theme-faded-ink">
         ${content}
@@ -39,7 +39,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-theme-sand text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
+                     ${action.className || 'bg-theme-accent text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}
               ${htmxAttrString(action.htmxAttrs)}>
@@ -53,7 +53,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
 }
 
 /**
- * Statistics card component with theme support
+ * Statistics card component with paper background
  */
 export interface StatCardProps {
   value: string | number;
@@ -67,7 +67,7 @@ export function StatCard({ value, label, trend, className = '' }: StatCardProps)
   const trendColor = trend === 'up' ? 'text-theme-mint' : trend === 'down' ? 'text-theme-coral' : '';
 
   return `
-    <div class="bg-theme-accent border border-theme-faded-ink/20 rounded-lg p-4 transition-colors duration-300 ${className}">
+    <div class="bg-theme-paper border border-theme-faded-ink/20 rounded-lg p-4 transition-colors duration-300 ${className}">
       <div class="flex items-baseline gap-2">
         <span class="text-3xl font-bold text-theme-ink">${value}</span>
         ${trendIcon ? `<span class="${trendColor} text-lg">${trendIcon}</span>` : ''}
@@ -78,7 +78,7 @@ export function StatCard({ value, label, trend, className = '' }: StatCardProps)
 }
 
 /**
- * Tool card component with theme support
+ * Tool card component with paper background
  */
 export interface ToolCardProps {
   title: string;
@@ -96,7 +96,7 @@ export function ToolCard({ title, description, icon, actions = [], status = 'act
   };
 
   return `
-    <div class="bg-theme-accent border ${statusColors[status]} rounded-lg p-6 hover:border-theme-coral 
+    <div class="bg-theme-paper border ${statusColors[status]} rounded-lg p-6 hover:border-theme-coral 
                 transition-all duration-300">
       ${icon ? `<div class="text-2xl mb-3">${icon}</div>` : ''}
       <h3 class="text-lg font-semibold text-theme-ink mb-2">${title}</h3>
@@ -106,7 +106,7 @@ export function ToolCard({ title, description, icon, actions = [], status = 'act
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-theme-sand text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
+                     ${action.className || 'bg-theme-accent text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}>
               ${action.label}

@@ -1,5 +1,5 @@
 /**
- * Layout components with theme support
+ * Layout components with inverted theme colors
  */
 
 export interface LayoutProps {
@@ -10,15 +10,15 @@ export interface LayoutProps {
 }
 
 /**
- * Main dashboard layout wrapper with theme support
+ * Main dashboard layout wrapper with accent background
  */
 export function DashboardLayout({ sidebar, header, content }: LayoutProps): string {
   return `
-    <div class="flex h-screen bg-theme-paper overflow-hidden transition-colors duration-300">
+    <div class="flex h-screen bg-theme-accent overflow-hidden transition-colors duration-300">
       ${sidebar}
       <div class="flex-1 flex flex-col overflow-hidden">
         ${header}
-        <main id="content" class="flex-1 overflow-y-auto custom-scrollbar">
+        <main id="content" class="flex-1 overflow-y-auto custom-scrollbar bg-theme-accent">
           ${content}
         </main>
       </div>

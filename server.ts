@@ -109,13 +109,13 @@ router.get('/', (req) => {
           title: 'Quick Actions',
           content: `
             <div class="space-y-3">
-              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-accent text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Create New Blog Post
               </button>
-              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-accent text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Start Jam Night Session
               </button>
-              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-accent text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Add WhatsOn Event
               </button>
             </div>
@@ -255,9 +255,9 @@ router.get('/cli', (req) => {
           title: 'Quick Commands',
           content: `
             <div class="space-y-2">
-              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run dev</code>
-              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run build</code>
-              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run publish</code>
+              <code class="block p-3 bg-theme-paper rounded text-sm text-theme-mint font-mono">$ bun run dev</code>
+              <code class="block p-3 bg-theme-paper rounded text-sm text-theme-mint font-mono">$ bun run build</code>
+              <code class="block p-3 bg-theme-paper rounded text-sm text-theme-mint font-mono">$ bun run publish</code>
             </div>
           `
         })}
@@ -437,7 +437,7 @@ router.get('/whatson', (req) => {
                     <h4 class="text-theme-ink font-medium">Live Jazz Night</h4>
                     <div class="text-xs text-theme-faded-ink mt-1">Tomorrow • 8:00 PM • The Venue</div>
                   </div>
-                  <span class="px-2 py-1 bg-theme-sand text-theme-ink rounded text-xs">Music</span>
+                  <span class="px-2 py-1 bg-theme-accent text-theme-ink rounded text-xs">Music</span>
                 </div>
               </div>
               <div class="pb-3 border-b border-theme-faded-ink/20">
@@ -446,7 +446,7 @@ router.get('/whatson', (req) => {
                     <h4 class="text-theme-ink font-medium">Comedy Open Mic</h4>
                     <div class="text-xs text-theme-faded-ink mt-1">Friday • 7:30 PM • The Funny Bone</div>
                   </div>
-                  <span class="px-2 py-1 bg-theme-sand text-theme-ink rounded text-xs">Comedy</span>
+                  <span class="px-2 py-1 bg-theme-accent text-theme-ink rounded text-xs">Comedy</span>
                 </div>
               </div>
             </div>
