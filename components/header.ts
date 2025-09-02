@@ -1,5 +1,5 @@
 /**
- * Header component for the portal
+ * Header component with Tailwind styling
  */
 
 export interface HeaderProps {
@@ -23,47 +23,50 @@ export interface HeaderAction {
 }
 
 /**
- * Page header component
+ * Elegant dark header component
  */
 export function Header({ title, subtitle, breadcrumbs = [], actions = [] }: HeaderProps): string {
   return `
-    <div class="header-content">
-      <div class="header-left">
-        ${breadcrumbs.length > 0 ? `
-          <nav class="breadcrumbs">
-            ${breadcrumbs.map((crumb, i) => `
-              ${i > 0 ? '<span class="breadcrumb-separator">/</span>' : ''}
-              ${crumb.path ? `
-                <a href="${crumb.path}" 
-                   hx-get="${crumb.path}" 
-                   hx-target="#content" 
-                   hx-push-url="true"
-                   class="breadcrumb-link">
-                  ${crumb.label}
-                </a>
-              ` : `
-                <span class="breadcrumb-current">${crumb.label}</span>
-              `}
-            `).join('')}
-          </nav>
-        ` : ''}
-        <h2 class="header-title">${title}</h2>
-        ${subtitle ? `<p class="header-subtitle">${subtitle}</p>` : ''}
-      </div>
-      
-      ${actions.length > 0 ? `
-        <div class="header-actions">
-          ${actions.map(action => `
-            <button 
-              class="${action.className || 'btn-primary'}"
-              ${action.url ? `hx-get="${action.url}"` : ''}
-              ${action.onClick ? `onclick="${action.onClick}"` : ''}>
-              ${action.icon ? `<span class="btn-icon">${action.icon}</span>` : ''}
-              ${action.label}
-            </button>
-          `).join('')}
+    <header class="bg-dark-sidebar border-b border-gray-800 px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          ${breadcrumbs.length > 0 ? `
+            <nav class="flex items-center gap-2 text-xs text-dark-muted mb-1">
+              ${breadcrumbs.map((crumb, i) => `
+                ${i > 0 ? '<span>/</span>' : ''}
+                ${crumb.path ? `
+                  <a href="${crumb.path}" 
+                     hx-get="${crumb.path}" 
+                     hx-target="#content" 
+                     hx-push-url="true"
+                     class="hover:text-dark-text transition-colors">
+                    ${crumb.label}
+                  </a>
+                ` : `
+                  <span class="text-dark-text">${crumb.label}</span>
+                `}
+              `).join('')}
+            </nav>
+          ` : ''}
+          <h2 class="text-2xl font-bold text-dark-text">${title}</h2>
+          ${subtitle ? `<p class="text-sm text-dark-muted mt-1">${subtitle}</p>` : ''}
         </div>
-      ` : ''}
-    </div>
+        
+        ${actions.length > 0 ? `
+          <div class="flex items-center gap-2">
+            ${actions.map(action => `
+              <button 
+                class="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200
+                       ${action.className || 'bg-accent-red text-white hover:bg-red-600'}"
+                ${action.url ? `hx-get="${action.url}"` : ''}
+                ${action.onClick ? `onclick="${action.onClick}"` : ''}>
+                ${action.icon ? `<span class="mr-2">${action.icon}</span>` : ''}
+                ${action.label}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </header>
   `;
 }

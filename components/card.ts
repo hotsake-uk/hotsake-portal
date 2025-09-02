@@ -1,5 +1,5 @@
 /**
- * Card components for the portal
+ * Card components with Tailwind styling
  */
 
 export interface CardProps {
@@ -18,7 +18,7 @@ export interface CardAction {
 }
 
 /**
- * Basic card component
+ * Elegant dark card component
  */
 export function Card({ title, content, className = '', actions = [] }: CardProps): string {
   const htmxAttrString = (attrs?: Record<string, string>) => {
@@ -29,18 +29,17 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
   };
 
   return `
-    <div class="card ${className}">
-      <div class="card-header">
-        <h3 class="card-title">${title}</h3>
-      </div>
-      <div class="card-content">
+    <div class="bg-dark-sidebar border border-gray-800 rounded-lg p-6 ${className}">
+      <h3 class="text-lg font-semibold text-dark-text mb-3">${title}</h3>
+      <div class="text-dark-muted">
         ${content}
       </div>
       ${actions.length > 0 ? `
-        <div class="card-actions">
+        <div class="flex gap-2 mt-4">
           ${actions.map(action => `
             <button 
-              class="${action.className || 'btn-primary'}"
+              class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
+                     ${action.className || 'bg-gray-800 text-dark-text hover:bg-accent-red hover:text-white'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}
               ${htmxAttrString(action.htmxAttrs)}>
@@ -65,15 +64,15 @@ export interface StatCardProps {
 
 export function StatCard({ value, label, trend, className = '' }: StatCardProps): string {
   const trendIcon = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '';
-  const trendClass = trend ? `trend-${trend}` : '';
+  const trendColor = trend === 'up' ? 'text-accent-teal' : trend === 'down' ? 'text-accent-red' : '';
 
   return `
-    <div class="stat-card ${className}">
-      <div class="stat-value">
-        ${value}
-        ${trendIcon ? `<span class="stat-trend ${trendClass}">${trendIcon}</span>` : ''}
+    <div class="bg-dark-sidebar border border-gray-800 rounded-lg p-4 ${className}">
+      <div class="flex items-baseline gap-2">
+        <span class="text-3xl font-bold text-dark-text">${value}</span>
+        ${trendIcon ? `<span class="${trendColor} text-lg">${trendIcon}</span>` : ''}
       </div>
-      <div class="stat-label">${label}</div>
+      <div class="text-sm text-dark-muted mt-1">${label}</div>
     </div>
   `;
 }
@@ -90,16 +89,23 @@ export interface ToolCardProps {
 }
 
 export function ToolCard({ title, description, icon, actions = [], status = 'active' }: ToolCardProps): string {
+  const statusColors = {
+    active: 'border-gray-800',
+    inactive: 'border-gray-800 opacity-60',
+    warning: 'border-accent-yellow'
+  };
+
   return `
-    <div class="tool-card status-${status}">
-      ${icon ? `<div class="tool-icon">${icon}</div>` : ''}
-      <h3 class="tool-title">${title}</h3>
-      <p class="tool-description">${description}</p>
+    <div class="bg-dark-sidebar border ${statusColors[status]} rounded-lg p-6 hover:border-accent-red transition-all duration-200">
+      ${icon ? `<div class="text-2xl mb-3">${icon}</div>` : ''}
+      <h3 class="text-lg font-semibold text-dark-text mb-2">${title}</h3>
+      <p class="text-sm text-dark-muted mb-4">${description}</p>
       ${actions.length > 0 ? `
-        <div class="tool-actions">
+        <div class="flex gap-2">
           ${actions.map(action => `
             <button 
-              class="${action.className || 'btn-secondary'}"
+              class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
+                     ${action.className || 'bg-gray-800 text-dark-text hover:bg-accent-red hover:text-white'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}>
               ${action.label}

@@ -1,4 +1,8 @@
 import { htmlDocument } from './lib/template';
+import { DashboardLayout } from './components/layout';
+import { Sidebar } from './components/sidebar';
+import { Header } from './components/header';
+import { Card, StatCard, ToolCard } from './components/card';
 
 const PORT = process.env.PORT || 3000;
 
@@ -66,54 +70,78 @@ const router = new Router();
 router.get('/', (req) => {
   const isHtmx = req.headers.get('HX-Request') === 'true';
   
-  const content = `
-    <div class="layout">
-      <aside class="sidebar">
-        <h1>HotSake Portal</h1>
-        <nav>
-          <a href="/" hx-get="/" hx-target="#content" hx-push-url="true">Dashboard</a>
-          <a href="/blog" hx-get="/blog" hx-target="#content" hx-push-url="true">Blog</a>
-          <a href="/cli" hx-get="/cli" hx-target="#content" hx-push-url="true">CLI Tools</a>
-          <a href="/jamcontrol" hx-get="/jamcontrol" hx-target="#content" hx-push-url="true">JamControl</a>
-          <a href="/whatson" hx-get="/whatson" hx-target="#content" hx-push-url="true">WhatsOn</a>
-        </nav>
-      </aside>
-      <main class="main">
-        <header class="header">
-          <h2>Dashboard</h2>
-        </header>
-        <div id="content" class="content">
-          <div class="welcome-card">
-            <h3>Welcome to HotSake Portal</h3>
-            <p>Your central hub for managing all HotSake tools and projects.</p>
-            <div class="stats-grid">
-              <div class="stat-card">
-                <span class="stat-number">0</span>
-                <span class="stat-label">Blog Posts</span>
+  const dashboardContent = `
+    <div class="p-6 animate-fade-in">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold text-dark-text mb-2">Welcome to HotSake Portal</h3>
+        <p class="text-dark-muted">Your central hub for managing all HotSake tools and projects.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        ${StatCard({ value: 42, label: 'Blog Posts', trend: 'up' })}
+        ${StatCard({ value: 7, label: 'Active Events' })}
+        ${StatCard({ value: 156, label: 'CLI Commands', trend: 'up' })}
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        ${Card({ 
+          title: 'Recent Activity',
+          content: `
+            <div class="space-y-2">
+              <div class="pb-2 border-b border-gray-800">
+                <div class="text-xs text-dark-muted">2 hours ago</div>
+                <div class="text-sm">New blog post published: "Getting Started with HTMX"</div>
               </div>
-              <div class="stat-card">
-                <span class="stat-number">0</span>
-                <span class="stat-label">Active Events</span>
+              <div class="pb-2 border-b border-gray-800">
+                <div class="text-xs text-dark-muted">5 hours ago</div>
+                <div class="text-sm">JamControl event completed successfully</div>
               </div>
-              <div class="stat-card">
-                <span class="stat-number">0</span>
-                <span class="stat-label">CLI Commands</span>
+              <div>
+                <div class="text-xs text-dark-muted">Yesterday</div>
+                <div class="text-sm">CLI tools configuration updated</div>
               </div>
             </div>
-          </div>
-        </div>
-      </main>
+          `,
+          actions: [{ label: 'View All', url: '/activity' }]
+        })}
+        
+        ${Card({ 
+          title: 'Quick Actions',
+          content: `
+            <div class="space-y-3">
+              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+                → Create New Blog Post
+              </button>
+              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+                → Start Jam Night Session
+              </button>
+              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+                → Add WhatsOn Event
+              </button>
+            </div>
+          `
+        })}
+      </div>
     </div>
   `;
   
   if (isHtmx) {
-    // Return just the content for HTMX requests
-    return new Response(content, {
+    // Return just the dashboard content for HTMX requests
+    return new Response(dashboardContent, {
       headers: { 'Content-Type': 'text/html' }
     });
   }
   
   // Return full page for regular requests
+  const content = DashboardLayout({
+    sidebar: Sidebar({ currentPath: '/' }),
+    header: Header({ 
+      title: 'Dashboard',
+      subtitle: 'Welcome back, Liam'
+    }),
+    content: dashboardContent
+  });
+  
   return new Response(htmlDocument({ content }), {
     headers: { 'Content-Type': 'text/html' }
   });
@@ -123,61 +151,75 @@ router.get('/', (req) => {
 router.get('/blog', (req) => {
   const isHtmx = req.headers.get('HX-Request') === 'true';
   
-  const fragment = `
-    <div class="page-content">
-      <h2>Blog Management</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <h3>Create Post</h3>
-          <p>Start a new blog post</p>
-          <button hx-post="/api/blog/new-post" class="btn-primary">New Post</button>
-        </div>
-        <div class="tool-card">
-          <h3>Build & Deploy</h3>
-          <p>Build and publish your blog</p>
-          <button hx-post="/api/blog/build" class="btn-secondary">Build Site</button>
-        </div>
-        <div class="tool-card">
-          <h3>Recent Posts</h3>
-          <p>View and edit recent posts</p>
-          <div id="recent-posts">
-            <p class="muted">Loading posts...</p>
-          </div>
-        </div>
+  const blogContent = `
+    <div class="p-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        ${ToolCard({
+          title: 'Create Post',
+          description: 'Start a new blog post',
+          icon: '✍️',
+          actions: [
+            { label: 'New Post', url: '/api/blog/new-post' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Build & Deploy',
+          description: 'Build and publish your blog',
+          icon: '🚀',
+          actions: [
+            { label: 'Build Site', url: '/api/blog/build' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Recent Posts',
+          description: 'View and edit recent posts',
+          icon: '📝',
+          actions: [
+            { label: 'View All', url: '/api/blog/posts' }
+          ]
+        })}
+      </div>
+      
+      <div class="mt-8">
+        ${Card({
+          title: 'Latest Posts',
+          content: `
+            <div class="space-y-3">
+              <div class="pb-3 border-b border-gray-800">
+                <div class="text-xs text-dark-muted mb-1">2024-01-09</div>
+                <h4 class="text-dark-text font-medium">Hello World...</h4>
+                <div class="text-xs text-dark-muted mt-1">#personal #tech</div>
+              </div>
+              <div class="text-sm text-dark-muted italic">Loading more posts...</div>
+            </div>
+          `
+        })}
       </div>
     </div>
   `;
   
   if (isHtmx) {
-    return new Response(fragment, {
+    return new Response(blogContent, {
       headers: { 'Content-Type': 'text/html' }
     });
   }
   
-  const fullPage = `
-    <div class="layout">
-      <aside class="sidebar">
-        <h1>HotSake Portal</h1>
-        <nav>
-          <a href="/" hx-get="/" hx-target="#content" hx-push-url="true">Dashboard</a>
-          <a href="/blog" hx-get="/blog" hx-target="#content" hx-push-url="true" class="active">Blog</a>
-          <a href="/cli" hx-get="/cli" hx-target="#content" hx-push-url="true">CLI Tools</a>
-          <a href="/jamcontrol" hx-get="/jamcontrol" hx-target="#content" hx-push-url="true">JamControl</a>
-          <a href="/whatson" hx-get="/whatson" hx-target="#content" hx-push-url="true">WhatsOn</a>
-        </nav>
-      </aside>
-      <main class="main">
-        <header class="header">
-          <h2>Blog Management</h2>
-        </header>
-        <div id="content" class="content">
-          ${fragment}
-        </div>
-      </main>
-    </div>
-  `;
+  const content = DashboardLayout({
+    sidebar: Sidebar({ currentPath: '/blog' }),
+    header: Header({ 
+      title: 'Blog Management',
+      subtitle: 'Create and manage your blog posts',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'Blog' }
+      ]
+    }),
+    content: blogContent
+  });
   
-  return new Response(htmlDocument({ title: 'Blog - HotSake Portal', content: fullPage }), {
+  return new Response(htmlDocument({ title: 'Blog - HotSake Portal', content }), {
     headers: { 'Content-Type': 'text/html' }
   });
 });
@@ -186,57 +228,63 @@ router.get('/blog', (req) => {
 router.get('/cli', (req) => {
   const isHtmx = req.headers.get('HX-Request') === 'true';
   
-  const fragment = `
-    <div class="page-content">
-      <h2>CLI Tools</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <h3>Settings</h3>
-          <p>Configure CLI tools and paths</p>
-          <button hx-get="/api/cli/settings" hx-target="#settings-modal" class="btn-primary">Configure</button>
-        </div>
-        <div class="tool-card">
-          <h3>Command History</h3>
-          <p>View recent command executions</p>
-          <div id="command-history">
-            <p class="muted">No recent commands</p>
-          </div>
-        </div>
+  const cliContent = `
+    <div class="p-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        ${ToolCard({
+          title: 'Settings',
+          description: 'Configure CLI tools and paths',
+          icon: '⚙️',
+          actions: [
+            { label: 'Configure', url: '/api/cli/settings' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Command History',
+          description: 'View recent command executions',
+          icon: '📜',
+          actions: [
+            { label: 'View History', url: '/api/cli/history' }
+          ]
+        })}
+      </div>
+      
+      <div class="mt-8">
+        ${Card({
+          title: 'Quick Commands',
+          content: `
+            <div class="space-y-2">
+              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run dev</code>
+              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run build</code>
+              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run publish</code>
+            </div>
+          `
+        })}
       </div>
     </div>
-    <div id="settings-modal"></div>
   `;
   
   if (isHtmx) {
-    return new Response(fragment, {
+    return new Response(cliContent, {
       headers: { 'Content-Type': 'text/html' }
     });
   }
   
-  const fullPage = `
-    <div class="layout">
-      <aside class="sidebar">
-        <h1>HotSake Portal</h1>
-        <nav>
-          <a href="/" hx-get="/" hx-target="#content" hx-push-url="true">Dashboard</a>
-          <a href="/blog" hx-get="/blog" hx-target="#content" hx-push-url="true">Blog</a>
-          <a href="/cli" hx-get="/cli" hx-target="#content" hx-push-url="true" class="active">CLI Tools</a>
-          <a href="/jamcontrol" hx-get="/jamcontrol" hx-target="#content" hx-push-url="true">JamControl</a>
-          <a href="/whatson" hx-get="/whatson" hx-target="#content" hx-push-url="true">WhatsOn</a>
-        </nav>
-      </aside>
-      <main class="main">
-        <header class="header">
-          <h2>CLI Tools</h2>
-        </header>
-        <div id="content" class="content">
-          ${fragment}
-        </div>
-      </main>
-    </div>
-  `;
+  const content = DashboardLayout({
+    sidebar: Sidebar({ currentPath: '/cli' }),
+    header: Header({ 
+      title: 'CLI Tools',
+      subtitle: 'Manage your command-line tools',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'CLI' }
+      ]
+    }),
+    content: cliContent
+  });
   
-  return new Response(htmlDocument({ title: 'CLI Tools - HotSake Portal', content: fullPage }), {
+  return new Response(htmlDocument({ title: 'CLI Tools - HotSake Portal', content }), {
     headers: { 'Content-Type': 'text/html' }
   });
 });
@@ -245,63 +293,99 @@ router.get('/cli', (req) => {
 router.get('/jamcontrol', (req) => {
   const isHtmx = req.headers.get('HX-Request') === 'true';
   
-  const fragment = `
-    <div class="page-content">
-      <h2>JamControl</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <h3>Active Events</h3>
-          <p>Currently running jam nights</p>
-          <div id="active-events">
-            <p class="muted">No active events</p>
-          </div>
-        </div>
-        <div class="tool-card">
-          <h3>Organizations</h3>
-          <p>Manage your organizations</p>
-          <button hx-get="/api/jamcontrol/orgs" hx-target="#orgs-list" class="btn-primary">View Organizations</button>
-          <div id="orgs-list"></div>
-        </div>
-        <div class="tool-card">
-          <h3>Quick Actions</h3>
-          <p>Common JamControl tasks</p>
-          <button class="btn-secondary">Create Event</button>
-          <button class="btn-secondary">View Participants</button>
-        </div>
+  const jamContent = `
+    <div class="p-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        ${ToolCard({
+          title: 'Active Events',
+          description: 'Currently running jam nights',
+          icon: '🎸',
+          status: 'active',
+          actions: [
+            { label: 'View Events', url: '/api/jamcontrol/events' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Organizations',
+          description: 'Manage your organizations',
+          icon: '🏢',
+          actions: [
+            { label: 'View Orgs', url: '/api/jamcontrol/orgs' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Quick Actions',
+          description: 'Common JamControl tasks',
+          icon: '⚡',
+          actions: [
+            { label: 'Create Event', url: '/api/jamcontrol/new' },
+            { label: 'Participants', url: '/api/jamcontrol/participants' }
+          ]
+        })}
+      </div>
+      
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        ${Card({
+          title: 'Tonight\'s Event',
+          content: `
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-dark-text font-medium">Hot Sake Jam Night</span>
+                <span class="px-2 py-1 bg-accent-teal text-dark-bg rounded text-xs">LIVE</span>
+              </div>
+              <div class="text-sm text-dark-muted">
+                <div>📍 Bootleg Social</div>
+                <div>👥 12 participants</div>
+                <div>🎵 3 on stage</div>
+              </div>
+            </div>
+          `
+        })}
+        
+        ${Card({
+          title: 'Recent Sessions',
+          content: `
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span>Monday Jam</span>
+                <span class="text-dark-muted">24 participants</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Friday Night</span>
+                <span class="text-dark-muted">31 participants</span>
+              </div>
+            </div>
+          `
+        })}
       </div>
     </div>
   `;
   
   if (isHtmx) {
-    return new Response(fragment, {
+    return new Response(jamContent, {
       headers: { 'Content-Type': 'text/html' }
     });
   }
   
-  const fullPage = `
-    <div class="layout">
-      <aside class="sidebar">
-        <h1>HotSake Portal</h1>
-        <nav>
-          <a href="/" hx-get="/" hx-target="#content" hx-push-url="true">Dashboard</a>
-          <a href="/blog" hx-get="/blog" hx-target="#content" hx-push-url="true">Blog</a>
-          <a href="/cli" hx-get="/cli" hx-target="#content" hx-push-url="true">CLI Tools</a>
-          <a href="/jamcontrol" hx-get="/jamcontrol" hx-target="#content" hx-push-url="true" class="active">JamControl</a>
-          <a href="/whatson" hx-get="/whatson" hx-target="#content" hx-push-url="true">WhatsOn</a>
-        </nav>
-      </aside>
-      <main class="main">
-        <header class="header">
-          <h2>JamControl</h2>
-        </header>
-        <div id="content" class="content">
-          ${fragment}
-        </div>
-      </main>
-    </div>
-  `;
+  const content = DashboardLayout({
+    sidebar: Sidebar({ currentPath: '/jamcontrol' }),
+    header: Header({ 
+      title: 'JamControl',
+      subtitle: 'Manage jam nights and open mic events',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'JamControl' }
+      ],
+      actions: [
+        { label: '+ New Event', url: '/jamcontrol/new', className: 'bg-accent-teal text-dark-bg hover:bg-teal-600' }
+      ]
+    }),
+    content: jamContent
+  });
   
-  return new Response(htmlDocument({ title: 'JamControl - HotSake Portal', content: fullPage }), {
+  return new Response(htmlDocument({ title: 'JamControl - HotSake Portal', content }), {
     headers: { 'Content-Type': 'text/html' }
   });
 });
@@ -310,66 +394,94 @@ router.get('/jamcontrol', (req) => {
 router.get('/whatson', (req) => {
   const isHtmx = req.headers.get('HX-Request') === 'true';
   
-  const fragment = `
-    <div class="page-content">
-      <h2>WhatsOn Events</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <h3>Upcoming Events</h3>
-          <p>Events happening soon</p>
-          <div id="upcoming-events">
-            <p class="muted">Loading events...</p>
-          </div>
-        </div>
-        <div class="tool-card">
-          <h3>Event Management</h3>
-          <p>Add and edit events</p>
-          <button class="btn-primary">Add Event</button>
-          <button class="btn-secondary">Manage Venues</button>
-        </div>
-        <div class="tool-card">
-          <h3>Statistics</h3>
-          <p>Event analytics</p>
-          <div class="stats-mini">
-            <div>Total Events: <strong>0</strong></div>
-            <div>This Week: <strong>0</strong></div>
-            <div>Active Venues: <strong>0</strong></div>
-          </div>
-        </div>
+  const whatsOnContent = `
+    <div class="p-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        ${ToolCard({
+          title: 'Upcoming Events',
+          description: 'Events happening soon',
+          icon: '📅',
+          actions: [
+            { label: 'View All', url: '/api/whatson/events' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Event Management',
+          description: 'Add and edit events',
+          icon: '✏️',
+          actions: [
+            { label: 'Add Event', url: '/api/whatson/new' },
+            { label: 'Venues', url: '/api/whatson/venues' }
+          ]
+        })}
+        
+        ${ToolCard({
+          title: 'Statistics',
+          description: 'Event analytics',
+          icon: '📊',
+          actions: [
+            { label: 'View Stats', url: '/api/whatson/stats' }
+          ]
+        })}
+      </div>
+      
+      <div class="mt-8">
+        ${Card({
+          title: 'This Week in Blackpool',
+          content: `
+            <div class="space-y-3">
+              <div class="pb-3 border-b border-gray-800">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="text-dark-text font-medium">Live Jazz Night</h4>
+                    <div class="text-xs text-dark-muted mt-1">Tomorrow • 8:00 PM • The Venue</div>
+                  </div>
+                  <span class="px-2 py-1 bg-gray-800 text-dark-text rounded text-xs">Music</span>
+                </div>
+              </div>
+              <div class="pb-3 border-b border-gray-800">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="text-dark-text font-medium">Comedy Open Mic</h4>
+                    <div class="text-xs text-dark-muted mt-1">Friday • 7:30 PM • The Funny Bone</div>
+                  </div>
+                  <span class="px-2 py-1 bg-gray-800 text-dark-text rounded text-xs">Comedy</span>
+                </div>
+              </div>
+            </div>
+          `,
+          actions: [
+            { label: 'View All Events', url: '/whatson/events' }
+          ]
+        })}
       </div>
     </div>
   `;
   
   if (isHtmx) {
-    return new Response(fragment, {
+    return new Response(whatsOnContent, {
       headers: { 'Content-Type': 'text/html' }
     });
   }
   
-  const fullPage = `
-    <div class="layout">
-      <aside class="sidebar">
-        <h1>HotSake Portal</h1>
-        <nav>
-          <a href="/" hx-get="/" hx-target="#content" hx-push-url="true">Dashboard</a>
-          <a href="/blog" hx-get="/blog" hx-target="#content" hx-push-url="true">Blog</a>
-          <a href="/cli" hx-get="/cli" hx-target="#content" hx-push-url="true">CLI Tools</a>
-          <a href="/jamcontrol" hx-get="/jamcontrol" hx-target="#content" hx-push-url="true">JamControl</a>
-          <a href="/whatson" hx-get="/whatson" hx-target="#content" hx-push-url="true" class="active">WhatsOn</a>
-        </nav>
-      </aside>
-      <main class="main">
-        <header class="header">
-          <h2>WhatsOn Events</h2>
-        </header>
-        <div id="content" class="content">
-          ${fragment}
-        </div>
-      </main>
-    </div>
-  `;
+  const content = DashboardLayout({
+    sidebar: Sidebar({ currentPath: '/whatson' }),
+    header: Header({ 
+      title: 'WhatsOn',
+      subtitle: 'Blackpool event guide',
+      breadcrumbs: [
+        { label: 'Home', path: '/' },
+        { label: 'WhatsOn' }
+      ],
+      actions: [
+        { label: '+ Add Event', url: '/whatson/new' }
+      ]
+    }),
+    content: whatsOnContent
+  });
   
-  return new Response(htmlDocument({ title: 'WhatsOn - HotSake Portal', content: fullPage }), {
+  return new Response(htmlDocument({ title: 'WhatsOn - HotSake Portal', content }), {
     headers: { 'Content-Type': 'text/html' }
   });
 });
