@@ -5,9 +5,11 @@
   "module": "server.ts",
   "type": "module",
   "scripts": {
-    "dev": "bun --hot run server.ts",
+    "dev": "bunx tailwindcss -i ./public/input.css -o ./public/styles.css --minify && bun --hot run server.ts",
+    "dev:css": "bunx tailwindcss -i ./public/input.css -o ./public/styles.css --watch",
     "start": "bun run server.ts",
-    "build": "bun build server.ts --outdir dist --target bun",
+    "build:css": "bunx tailwindcss -i ./public/input.css -o ./public/styles.css --minify",
+    "build": "bun run build:css && bun build server.ts --outdir dist --target bun",
     "check": "bun tsc --noEmit"
   },
   "dependencies": { "@types/handlebars": "^4.1.0", "dotenv": "^17.2.1", "handlebars": "^4.7.8", "jose": "^6.1.0" },

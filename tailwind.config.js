@@ -1,10 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
+    "./templates/**/*.hbs",
     "./components/**/*.{ts,tsx}",
     "./routes/**/*.{ts,tsx}",
     "./server.ts",
-    "./lib/**/*.{ts,tsx}"
+    "./lib/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}"
   ],
   theme: {
     extend: {
