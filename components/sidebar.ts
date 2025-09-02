@@ -30,9 +30,9 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
   const normalizedPath = currentPath === '' ? '/' : currentPath;
   
   return `
-    <aside class="w-72 bg-surface border-r border-border flex flex-col h-screen transition-colors duration-300">
+    <aside class="w-72 bg-card border-r border-border flex flex-col h-screen transition-colors duration-300">
       <!-- Logo/Title Section with gradient accent -->
-      <div class="p-6 border-b border-border bg-gradient-to-br from-surface to-hover/30">
+      <div class="p-6 border-b border-border bg-gradient-to-br from-card to-hover/30">
         <div class="flex items-center gap-3">
           <!-- Animated logo shape -->
           <div class="relative">
