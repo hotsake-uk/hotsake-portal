@@ -1,0 +1,13 @@
+<div class="bg-card border border-border rounded-lg p-4 transition-colors duration-300 {{className}}">
+  <div class="flex items-baseline gap-2">
+    <span class="text-3xl font-bold text-text-primary">{{value}}</span>
+    {{#if trend}}
+      {{#if (eq trend "up")}}
+        <span class="text-accent-secondary text-lg">↑</span>
+      {{else if (eq trend "down")}}
+        <span class="text-accent-primary text-lg">↓</span>
+      {{/if}}
+    {{/if}}
+  </div>
+  <div class="text-sm text-text-secondary mt-1">{{label}}</div>
+</div>

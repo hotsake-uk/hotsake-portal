@@ -1,0 +1,21 @@
+<div class="bg-card border border-border rounded-lg p-6 transition-colors duration-300 {{className}}">
+  <h3 class="text-lg font-semibold text-text-primary mb-3">{{title}}</h3>
+  <div class="text-text-secondary">
+    {{{content}}}
+  </div>
+  {{#if actions}}
+    <div class="flex gap-2 mt-4">
+      {{#each actions}}
+        <button class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
+                       {{#if this.className}}{{this.className}}{{else}}bg-surface text-text-primary hover:bg-accent-primary hover:text-background{{/if}}"
+                {{#if this.url}}hx-get="{{this.url}}"{{/if}}
+                {{#if this.onClick}}onclick="{{this.onClick}}"{{/if}}
+                {{#each this.htmxAttrs}}
+                  {{@key}}="{{this}}"
+                {{/each}}>
+          {{this.label}}
+        </button>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,45 @@
+<header class="bg-surface border-b border-border px-6 py-4 transition-colors duration-300">
+  <div class="flex items-center justify-between">
+    <div>
+      {{#if breadcrumbs}}
+        <nav class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+          {{#each breadcrumbs}}
+            {{#if @index}}
+              <span>/</span>
+            {{/if}}
+            {{#if this.path}}
+              <a href="{{this.path}}" 
+                 hx-get="{{this.path}}" 
+                 hx-target="#app-container"
+                 hx-swap="innerHTML" 
+                 hx-push-url="true"
+                 class="hover:text-text-primary transition-colors">
+                {{this.label}}
+              </a>
+            {{else}}
+              <span class="text-text-primary">{{this.label}}</span>
+            {{/if}}
+          {{/each}}
+        </nav>
+      {{/if}}
+      <h2 class="text-2xl font-bold text-text-primary">{{title}}</h2>
+      {{#if subtitle}}
+        <p class="text-sm text-text-secondary mt-1">{{subtitle}}</p>
+      {{/if}}
+    </div>
+    
+    {{#if actions}}
+      <div class="flex items-center gap-2">
+        {{#each actions}}
+          <button class="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200
+                         {{#if this.className}}{{this.className}}{{else}}bg-accent-primary text-background hover:bg-accent-primary/90{{/if}}"
+                  {{#if this.url}}hx-get="{{this.url}}"{{/if}}
+                  {{#if this.onClick}}onclick="{{this.onClick}}"{{/if}}>
+            {{#if this.icon}}<span class="mr-2">{{this.icon}}</span>{{/if}}
+            {{this.label}}
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+</header>

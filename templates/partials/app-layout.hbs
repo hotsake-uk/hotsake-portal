@@ -1,0 +1,7 @@
+{{> sidebar currentPath=currentPath}}
+<div id="main-area" class="flex-1 flex flex-col overflow-hidden">
+  {{> header title=title subtitle=subtitle breadcrumbs=breadcrumbs}}
+  <main id="content" class="flex-1 overflow-y-auto custom-scrollbar bg-surface">
+    {{{content}}}
+  </main>
+</div>

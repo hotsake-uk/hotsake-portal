@@ -1,0 +1,32 @@
+<div class="p-6 animate-fade-in">
+  <!-- Welcome Section -->
+  <div class="mb-8">
+    <h3 class="text-3xl font-bold text-text-primary mb-2">Welcome back!</h3>
+    <p class="text-text-secondary">Here's what's happening with your HotSake tools today.</p>
+  </div>
+  
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    {{#each stats}}
+      {{> stat-card value=this.value label=this.label trend=this.trend className="hover:shadow-lg hover:scale-105 transition-all duration-300"}}
+    {{/each}}
+  </div>
+  
+  <!-- Main Content Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Recent Activity - 2 columns wide -->
+    <div class="lg:col-span-2">
+      {{> card title="Recent Activity" content=recentActivityHtml actions=activityActions}}
+    </div>
+    
+    <!-- Quick Actions - 1 column -->
+    <div>
+      {{> card title="Quick Actions" content=quickActionsHtml}}
+    </div>
+  </div>
+  
+  <!-- System Status -->
+  <div class="mt-6">
+    {{> card title="System Overview" content=systemStatusHtml}}
+  </div>
+</div>
