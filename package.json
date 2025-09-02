@@ -1,0 +1,21 @@
+{
+  "name": "hotsake-portal",
+  "version": "1.0.0",
+  "description": "Central portal for managing HotSake tools and projects",
+  "module": "server.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run server.ts",
+    "start": "bun run server.ts",
+    "build": "bun build server.ts --outdir dist --target bun",
+    "check": "bun tsc --noEmit"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
