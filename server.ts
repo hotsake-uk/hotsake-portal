@@ -200,6 +200,25 @@ router.get('/auth/callback', async (req) => {
     groups: userInfo.groups
   });
   
+  // Check if user is in required groups
+  const requiredGroups = process.env.REQUIRED_GROUPS?.split(',').map(g => g.trim()) || [];
+  const userGroups = userInfo.groups || [];
+  
+  console.log('[Auth] Required groups:', requiredGroups);
+  console.log('[Auth] User groups:', userGroups);
+  
+  const hasRequiredGroup = requiredGroups.length === 0 || 
+    requiredGroups.some(group => userGroups.includes(group));
+  
+  if (!hasRequiredGroup) {
+    console.error('[Auth] User does not have required group access');
+    console.error('[Auth] User groups:', userGroups);
+    console.error('[Auth] Required groups:', requiredGroups);
+    return Response.redirect(`${process.env.APP_BASE_URL}/login?error=Access denied - you do not have permission to access this application`, 302);
+  }
+  
+  console.log('[Auth] User has required group access, creating session...');
+  
   // Create session
   const session = createSession(
     userInfo,

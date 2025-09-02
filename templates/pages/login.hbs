@@ -26,8 +26,13 @@
       <p class="text-center text-text-secondary mb-8">Sign in to access your dashboard</p>
       
       {{#if error}}
-        <div class="bg-red-500/10 border border-red-500/50 text-red-500 rounded-lg p-3 mb-6">
-          {{error}}
+        <div class="bg-red-500/10 border border-red-500/50 text-red-400 rounded-lg p-4 mb-6">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+            </svg>
+            <div class="text-sm">{{error}}</div>
+          </div>
         </div>
       {{/if}}
       
@@ -56,8 +61,8 @@
       <select class="theme-selector px-4 py-2 bg-card text-text-primary text-sm rounded-lg 
                      border border-border focus:outline-none focus:ring-2 focus:ring-accent-primary/50"
               onchange="window.setTheme(this.value)">
-        <option value="gruvbox-dark">🌙 Dark Theme</option>
-        <option value="paper">☀️ Light Theme</option>
+        <option value="gruvbox-dark">Dark Theme</option>
+        <option value="paper">Light Theme</option>
       </select>
     </div>
   </div>
