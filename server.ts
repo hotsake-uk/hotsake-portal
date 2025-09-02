@@ -73,8 +73,8 @@ router.get('/', (req) => {
   const dashboardContent = `
     <div class="p-6 animate-fade-in">
       <div class="mb-6">
-        <h3 class="text-2xl font-bold text-dark-text mb-2">Welcome to HotSake Portal</h3>
-        <p class="text-dark-muted">Your central hub for managing all HotSake tools and projects.</p>
+        <h3 class="text-2xl font-bold text-theme-ink mb-2">Welcome to HotSake Portal</h3>
+        <p class="text-theme-faded-ink">Your central hub for managing all HotSake tools and projects.</p>
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -88,17 +88,17 @@ router.get('/', (req) => {
           title: 'Recent Activity',
           content: `
             <div class="space-y-2">
-              <div class="pb-2 border-b border-gray-800">
-                <div class="text-xs text-dark-muted">2 hours ago</div>
-                <div class="text-sm">New blog post published: "Getting Started with HTMX"</div>
+              <div class="pb-2 border-b border-theme-faded-ink/20">
+                <div class="text-xs text-theme-faded-ink">2 hours ago</div>
+                <div class="text-sm text-theme-ink">New blog post published: "Getting Started with HTMX"</div>
               </div>
-              <div class="pb-2 border-b border-gray-800">
-                <div class="text-xs text-dark-muted">5 hours ago</div>
-                <div class="text-sm">JamControl event completed successfully</div>
+              <div class="pb-2 border-b border-theme-faded-ink/20">
+                <div class="text-xs text-theme-faded-ink">5 hours ago</div>
+                <div class="text-sm text-theme-ink">JamControl event completed successfully</div>
               </div>
               <div>
-                <div class="text-xs text-dark-muted">Yesterday</div>
-                <div class="text-sm">CLI tools configuration updated</div>
+                <div class="text-xs text-theme-faded-ink">Yesterday</div>
+                <div class="text-sm text-theme-ink">CLI tools configuration updated</div>
               </div>
             </div>
           `,
@@ -109,13 +109,13 @@ router.get('/', (req) => {
           title: 'Quick Actions',
           content: `
             <div class="space-y-3">
-              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Create New Blog Post
               </button>
-              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Start Jam Night Session
               </button>
-              <button class="w-full px-4 py-2 bg-gray-800 text-dark-text rounded-lg hover:bg-accent-red hover:text-white transition-all duration-200 text-left">
+              <button class="w-full px-4 py-2 bg-theme-sand text-theme-ink rounded-lg hover:bg-theme-coral hover:text-theme-paper transition-all duration-200 text-left">
                 → Add WhatsOn Event
               </button>
             </div>
@@ -187,12 +187,12 @@ router.get('/blog', (req) => {
           title: 'Latest Posts',
           content: `
             <div class="space-y-3">
-              <div class="pb-3 border-b border-gray-800">
-                <div class="text-xs text-dark-muted mb-1">2024-01-09</div>
-                <h4 class="text-dark-text font-medium">Hello World...</h4>
-                <div class="text-xs text-dark-muted mt-1">#personal #tech</div>
+              <div class="pb-3 border-b border-theme-faded-ink/20">
+                <div class="text-xs text-theme-faded-ink mb-1">2024-01-09</div>
+                <h4 class="text-theme-ink font-medium">Hello World...</h4>
+                <div class="text-xs text-theme-faded-ink mt-1">#personal #tech</div>
               </div>
-              <div class="text-sm text-dark-muted italic">Loading more posts...</div>
+              <div class="text-sm text-theme-faded-ink italic">Loading more posts...</div>
             </div>
           `
         })}
@@ -255,9 +255,9 @@ router.get('/cli', (req) => {
           title: 'Quick Commands',
           content: `
             <div class="space-y-2">
-              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run dev</code>
-              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run build</code>
-              <code class="block p-3 bg-gray-800 rounded text-sm text-accent-teal">$ bun run publish</code>
+              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run dev</code>
+              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run build</code>
+              <code class="block p-3 bg-theme-sand rounded text-sm text-theme-mint font-mono">$ bun run publish</code>
             </div>
           `
         })}
@@ -332,10 +332,10 @@ router.get('/jamcontrol', (req) => {
           content: `
             <div class="space-y-3">
               <div class="flex justify-between items-center">
-                <span class="text-dark-text font-medium">Hot Sake Jam Night</span>
-                <span class="px-2 py-1 bg-accent-teal text-dark-bg rounded text-xs">LIVE</span>
+                <span class="text-theme-ink font-medium">Hot Sake Jam Night</span>
+                <span class="px-2 py-1 bg-theme-mint text-theme-paper rounded text-xs">LIVE</span>
               </div>
-              <div class="text-sm text-dark-muted">
+              <div class="text-sm text-theme-faded-ink">
                 <div>📍 Bootleg Social</div>
                 <div>👥 12 participants</div>
                 <div>🎵 3 on stage</div>
@@ -349,12 +349,12 @@ router.get('/jamcontrol', (req) => {
           content: `
             <div class="space-y-2 text-sm">
               <div class="flex justify-between">
-                <span>Monday Jam</span>
-                <span class="text-dark-muted">24 participants</span>
+                <span class="text-theme-ink">Monday Jam</span>
+                <span class="text-theme-faded-ink">24 participants</span>
               </div>
               <div class="flex justify-between">
-                <span>Friday Night</span>
-                <span class="text-dark-muted">31 participants</span>
+                <span class="text-theme-ink">Friday Night</span>
+                <span class="text-theme-faded-ink">31 participants</span>
               </div>
             </div>
           `
@@ -379,7 +379,7 @@ router.get('/jamcontrol', (req) => {
         { label: 'JamControl' }
       ],
       actions: [
-        { label: '+ New Event', url: '/jamcontrol/new', className: 'bg-accent-teal text-dark-bg hover:bg-teal-600' }
+        { label: '+ New Event', url: '/jamcontrol/new', className: 'bg-theme-mint text-theme-paper hover:bg-theme-mint/90' }
       ]
     }),
     content: jamContent
@@ -431,22 +431,22 @@ router.get('/whatson', (req) => {
           title: 'This Week in Blackpool',
           content: `
             <div class="space-y-3">
-              <div class="pb-3 border-b border-gray-800">
+              <div class="pb-3 border-b border-theme-faded-ink/20">
                 <div class="flex justify-between items-start">
                   <div>
-                    <h4 class="text-dark-text font-medium">Live Jazz Night</h4>
-                    <div class="text-xs text-dark-muted mt-1">Tomorrow • 8:00 PM • The Venue</div>
+                    <h4 class="text-theme-ink font-medium">Live Jazz Night</h4>
+                    <div class="text-xs text-theme-faded-ink mt-1">Tomorrow • 8:00 PM • The Venue</div>
                   </div>
-                  <span class="px-2 py-1 bg-gray-800 text-dark-text rounded text-xs">Music</span>
+                  <span class="px-2 py-1 bg-theme-sand text-theme-ink rounded text-xs">Music</span>
                 </div>
               </div>
-              <div class="pb-3 border-b border-gray-800">
+              <div class="pb-3 border-b border-theme-faded-ink/20">
                 <div class="flex justify-between items-start">
                   <div>
-                    <h4 class="text-dark-text font-medium">Comedy Open Mic</h4>
-                    <div class="text-xs text-dark-muted mt-1">Friday • 7:30 PM • The Funny Bone</div>
+                    <h4 class="text-theme-ink font-medium">Comedy Open Mic</h4>
+                    <div class="text-xs text-theme-faded-ink mt-1">Friday • 7:30 PM • The Funny Bone</div>
                   </div>
-                  <span class="px-2 py-1 bg-gray-800 text-dark-text rounded text-xs">Comedy</span>
+                  <span class="px-2 py-1 bg-theme-sand text-theme-ink rounded text-xs">Comedy</span>
                 </div>
               </div>
             </div>

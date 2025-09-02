@@ -14,7 +14,7 @@ export interface PageOptions {
  */
 export function htmlDocument({ title = 'HotSake Portal', content, scripts = '', styles = '' }: PageOptions): string {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="gruvbox-dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +22,24 @@ export function htmlDocument({ title = 'HotSake Portal', content, scripts = '', 
     <link rel="stylesheet" href="/styles.css">
     <script src="/htmx.min.js"></script>
     ${styles}
+    <script>
+      // Theme management
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const theme = stored || 'gruvbox-dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+      
+      window.setTheme = function(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        
+        // Update all theme selectors on the page
+        document.querySelectorAll('.theme-selector').forEach(select => {
+          select.value = theme;
+        });
+      }
+    </script>
 </head>
 <body>
     ${content}

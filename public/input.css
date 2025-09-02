@@ -6,12 +6,57 @@
 @tailwind utilities;
 
 @layer base {
+  /* Paper theme (light) */
+  :root[data-theme="paper"] {
+    --paper: #FBF8F3;
+    --ink: #1A1A1A;
+    --faded-ink: #5A5A5A;
+    --accent: #E8E2D5;
+    --coral: #FF6B6B;
+    --mint: #4ECDC4;
+    --mustard: #FFD93D;
+    --navy: #2A3D66;
+    --blush: #FFB4A2;
+    --sage: #95B99C;
+    --sand: #F4EDE4;
+  }
+
+  /* Gruvbox Dark theme */
+  :root[data-theme="gruvbox-dark"] {
+    --paper: #282828;
+    --ink: #ebdbb2;
+    --faded-ink: #a89984;
+    --accent: #3c3836;
+    --coral: #fb4934;
+    --mint: #8ec07c;
+    --mustard: #fabd2f;
+    --navy: #458588;
+    --blush: #d3869b;
+    --sage: #689d6a;
+    --sand: #3c3836;
+  }
+
+  /* Default to gruvbox-dark if no theme is set */
+  :root {
+    --paper: #282828;
+    --ink: #ebdbb2;
+    --faded-ink: #a89984;
+    --accent: #3c3836;
+    --coral: #fb4934;
+    --mint: #8ec07c;
+    --mustard: #fabd2f;
+    --navy: #458588;
+    --blush: #d3869b;
+    --sage: #689d6a;
+    --sand: #3c3836;
+  }
+  
   html {
     @apply scroll-smooth;
   }
   
   body {
-    @apply font-spectral bg-dark-bg text-dark-text;
+    @apply font-spectral bg-theme-paper text-theme-ink transition-colors duration-300;
   }
 }
 
@@ -19,7 +64,7 @@
   /* Custom scrollbar */
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: theme('colors.dark-muted') transparent;
+    scrollbar-color: var(--faded-ink) transparent;
   }
   
   .custom-scrollbar::-webkit-scrollbar {
@@ -31,11 +76,11 @@
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: theme('colors.dark-muted');
+    background: var(--faded-ink);
     border-radius: 3px;
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.dark-text');
+    background: var(--ink);
   }
 }

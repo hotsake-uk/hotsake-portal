@@ -4,25 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-HotSake Portal is a centralized admin dashboard for managing multiple web applications and tools. Built with Bun, HTMX, and server-side HTML templating, it provides a clean, snappy interface for accessing and managing various projects including blog management, CLI tools, JamControl, and WhatsOn event guide.
+HotSake Portal is a centralized admin dashboard for managing multiple web applications and tools. Built with Bun, HTMX, and Tailwind CSS, it provides an elegant dark-themed interface for accessing and managing various projects including blog management, CLI tools, JamControl, and WhatsOn event guide.
 
 ## Core Philosophy
 
 - **Grug Brain Development**: Keep it simple, no over-engineering
 - **HTMX-First**: Leverage HTMX for interactivity without complex JS frameworks
-- **Server-Side Rendering**: All HTML generated server-side, no JSX or client-side rendering
-- **Component-Driven**: Reusable HTML components served via HTTP endpoints
-- **Beautiful Simplicity**: Clean, elegant design inspired by the blog aesthetic
+- **Server-Side Rendering**: All HTML generated server-side with template literals
+- **Component-Driven**: Reusable HTML components as TypeScript functions
+- **Tailwind Styling**: Utility-first CSS with custom dark theme
+- **Elegant Dark UI**: Professional admin dashboard with blog-inspired aesthetics
 
 ## Tech Stack
 
 - **Runtime**: Bun (for JavaScript/TypeScript execution)
 - **Server**: Bun's built-in HTTP server
 - **Interactivity**: HTMX for dynamic updates without full page reloads
-- **Templating**: Simple template literals or tagged templates (no JSX)
-- **Styling**: CSS with blog-inspired aesthetic (geometric shapes, paper theme)
-- **Database**: SQLite for local data storage (if needed)
+- **Templating**: Template literals with TypeScript functions (no JSX)
+- **Styling**: Tailwind CSS with custom dark theme configuration
+- **Database**: SQLite for local data storage (when needed)
 - **Architecture**: Component-driven HTML fragments served over HTTP
+- **Build Tools**: Tailwind CLI for CSS generation
 
 ## Project Structure
 
@@ -60,17 +62,20 @@ bun.lockb            # Bun lock file
 # Install dependencies
 bun install
 
-# Start development server
+# Start development server (with hot reload)
 bun run dev
+
+# Build Tailwind CSS
+bunx tailwindcss -i ./public/input.css -o ./public/styles.css
+
+# Build Tailwind CSS (watch mode)
+bunx tailwindcss -i ./public/input.css -o ./public/styles.css --watch
 
 # Build for production
 bun run build
 
 # Start production server
 bun run start
-
-# Run tests
-bun test
 
 # Type checking
 bun run check
@@ -80,13 +85,24 @@ bun run check
 
 ### HTML Component Pattern
 ```typescript
-// Components return HTML strings
-export function Card({ title, content, action }: CardProps): string {
+// Components return HTML strings with Tailwind classes
+export function Card({ title, content, actions = [] }: CardProps): string {
   return `
-    <div class="card">
-      <h3>${title}</h3>
-      <div class="card-content">${content}</div>
-      ${action ? `<button hx-get="${action.url}">${action.label}</button>` : ''}
+    <div class="bg-dark-sidebar border border-gray-800 rounded-lg p-6">
+      <h3 class="text-lg font-semibold text-dark-text mb-3">${title}</h3>
+      <div class="text-dark-muted">${content}</div>
+      ${actions.length > 0 ? `
+        <div class="flex gap-2 mt-4">
+          ${actions.map(action => `
+            <button class="px-3 py-1.5 text-sm rounded-lg bg-gray-800 
+                           text-dark-text hover:bg-accent-red hover:text-white 
+                           transition-all duration-200"
+                    hx-get="${action.url}">
+              ${action.label}
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
     </div>
   `;
 }
@@ -157,29 +173,29 @@ export function html(strings: TemplateStringsArray, ...values: any[]): string {
 
 ## Styling Guidelines
 
-### Design Tokens (from blog)
-```css
-:root {
-  --paper: #FBF8F3;
-  --ink: #1A1A1A;
-  --faded-ink: #5A5A5A;
-  --accent: #E8E2D5;
-  --coral: #FF6B6B;
-  --mint: #4ECDC4;
-  --mustard: #FFD93D;
-  --navy: #2A3D66;
-  --blush: #FFB4A2;
-  --sage: #95B99C;
-  --sand: #F4EDE4;
+### Tailwind Theme Configuration
+```javascript
+// tailwind.config.js
+colors: {
+  'dark-bg': '#2a2a2a',
+  'dark-sidebar': '#1a1a1a', 
+  'dark-text': '#e0e0e0',
+  'dark-muted': '#999999',
+  'accent-red': '#ef4444',
+  'accent-teal': '#4ECDC4',
+  'accent-yellow': '#FFD93D',
+  'accent-coral': '#FF6B6B',
 }
 ```
 
-### Component Styling
-- Use geometric shapes for decoration
-- Implement hover effects with transforms
-- Add subtle gradients and shadows
-- Maintain consistent border-radius (4px for cards, 25px for buttons)
-- Use Spectral font for headings, system fonts for body
+### Component Styling Patterns
+- **Dark Theme**: Dark backgrounds with light text for readability
+- **Hover Effects**: Use `hover:bg-accent-red hover:text-white` transitions
+- **Borders**: Subtle `border-gray-800` for component separation
+- **Spacing**: Consistent padding with Tailwind's spacing scale
+- **Typography**: `font-spectral` for body, `font-mono` for code
+- **Animations**: `animate-fade-in` for smooth content transitions
+- **Geometric Accents**: Use `rounded-tl-2xl rounded-br-2xl` for unique shapes
 
 ## HTMX Best Practices
 
@@ -245,12 +261,14 @@ export function html(strings: TemplateStringsArray, ...values: any[]): string {
 ```typescript
 export function DashboardLayout({ sidebar, header, content }) {
   return `
-    <div class="layout">
-      <aside class="sidebar">${sidebar}</aside>
-      <main class="main">
-        <header class="header">${header}</header>
-        <div class="content">${content}</div>
-      </main>
+    <div class="flex h-screen bg-dark-bg overflow-hidden">
+      ${sidebar}
+      <div class="flex-1 flex flex-col overflow-hidden">
+        ${header}
+        <main id="content" class="flex-1 overflow-y-auto custom-scrollbar">
+          ${content}
+        </main>
+      </div>
     </div>
   `;
 }
@@ -295,10 +313,29 @@ const posts = await getFilteredPosts(filter);
 
 ## Important Notes
 
-- **NO JSX**: Use template literals or template functions
+- **NO JSX**: Use template literals for HTML generation
 - **NO Client Frameworks**: HTMX handles all interactivity
 - **Server-First**: All logic lives on the server
+- **Tailwind Only**: Use utility classes, avoid custom CSS
+- **Dark Theme**: Maintain consistent dark aesthetic throughout
 - **Simple is Better**: Avoid complexity, embrace simplicity
-- **Blog Aesthetic**: Maintain visual consistency with the blog
+- **Component Reuse**: Create reusable components for consistency
 
-Remember: This is a portal for power users who appreciate clean, fast, simple interfaces. Every decision should optimize for clarity, speed, and elegance.
+## Current Implementation Status
+
+### ✅ Completed
+- Bun HTTP server with routing
+- HTMX integration for SPA-like navigation
+- Tailwind CSS with custom dark theme
+- Component system (Layout, Sidebar, Header, Cards)
+- All tool placeholder pages
+- Docker setup for Coolify deployment
+
+### 🚧 Next Steps
+- Database integration for persistent data
+- API endpoints for tool integrations
+- Authentication system
+- Real-time data updates via SSE/WebSockets
+- Tool-specific functionality implementation
+
+Remember: This is a portal for power users who appreciate clean, fast, elegant interfaces. Every decision should optimize for clarity, speed, and maintainability.

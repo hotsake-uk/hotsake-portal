@@ -1,5 +1,5 @@
 /**
- * Layout components for the portal with Tailwind styling
+ * Layout components with theme support
  */
 
 export interface LayoutProps {
@@ -10,11 +10,11 @@ export interface LayoutProps {
 }
 
 /**
- * Main dashboard layout wrapper with dark theme
+ * Main dashboard layout wrapper with theme support
  */
 export function DashboardLayout({ sidebar, header, content }: LayoutProps): string {
   return `
-    <div class="flex h-screen bg-dark-bg overflow-hidden">
+    <div class="flex h-screen bg-theme-paper overflow-hidden transition-colors duration-300">
       ${sidebar}
       <div class="flex-1 flex flex-col overflow-hidden">
         ${header}

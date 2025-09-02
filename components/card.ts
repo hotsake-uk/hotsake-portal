@@ -1,5 +1,5 @@
 /**
- * Card components with Tailwind styling
+ * Card components with theme support
  */
 
 export interface CardProps {
@@ -18,7 +18,7 @@ export interface CardAction {
 }
 
 /**
- * Elegant dark card component
+ * Elegant card component with theme support
  */
 export function Card({ title, content, className = '', actions = [] }: CardProps): string {
   const htmxAttrString = (attrs?: Record<string, string>) => {
@@ -29,9 +29,9 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
   };
 
   return `
-    <div class="bg-dark-sidebar border border-gray-800 rounded-lg p-6 ${className}">
-      <h3 class="text-lg font-semibold text-dark-text mb-3">${title}</h3>
-      <div class="text-dark-muted">
+    <div class="bg-theme-accent border border-theme-faded-ink/20 rounded-lg p-6 transition-colors duration-300 ${className}">
+      <h3 class="text-lg font-semibold text-theme-ink mb-3">${title}</h3>
+      <div class="text-theme-faded-ink">
         ${content}
       </div>
       ${actions.length > 0 ? `
@@ -39,7 +39,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-gray-800 text-dark-text hover:bg-accent-red hover:text-white'}"
+                     ${action.className || 'bg-theme-sand text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}
               ${htmxAttrString(action.htmxAttrs)}>
@@ -53,7 +53,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
 }
 
 /**
- * Statistics card component
+ * Statistics card component with theme support
  */
 export interface StatCardProps {
   value: string | number;
@@ -64,21 +64,21 @@ export interface StatCardProps {
 
 export function StatCard({ value, label, trend, className = '' }: StatCardProps): string {
   const trendIcon = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '';
-  const trendColor = trend === 'up' ? 'text-accent-teal' : trend === 'down' ? 'text-accent-red' : '';
+  const trendColor = trend === 'up' ? 'text-theme-mint' : trend === 'down' ? 'text-theme-coral' : '';
 
   return `
-    <div class="bg-dark-sidebar border border-gray-800 rounded-lg p-4 ${className}">
+    <div class="bg-theme-accent border border-theme-faded-ink/20 rounded-lg p-4 transition-colors duration-300 ${className}">
       <div class="flex items-baseline gap-2">
-        <span class="text-3xl font-bold text-dark-text">${value}</span>
+        <span class="text-3xl font-bold text-theme-ink">${value}</span>
         ${trendIcon ? `<span class="${trendColor} text-lg">${trendIcon}</span>` : ''}
       </div>
-      <div class="text-sm text-dark-muted mt-1">${label}</div>
+      <div class="text-sm text-theme-faded-ink mt-1">${label}</div>
     </div>
   `;
 }
 
 /**
- * Tool card component for dashboard
+ * Tool card component with theme support
  */
 export interface ToolCardProps {
   title: string;
@@ -90,22 +90,23 @@ export interface ToolCardProps {
 
 export function ToolCard({ title, description, icon, actions = [], status = 'active' }: ToolCardProps): string {
   const statusColors = {
-    active: 'border-gray-800',
-    inactive: 'border-gray-800 opacity-60',
-    warning: 'border-accent-yellow'
+    active: 'border-theme-faded-ink/20',
+    inactive: 'border-theme-faded-ink/20 opacity-60',
+    warning: 'border-theme-mustard'
   };
 
   return `
-    <div class="bg-dark-sidebar border ${statusColors[status]} rounded-lg p-6 hover:border-accent-red transition-all duration-200">
+    <div class="bg-theme-accent border ${statusColors[status]} rounded-lg p-6 hover:border-theme-coral 
+                transition-all duration-300">
       ${icon ? `<div class="text-2xl mb-3">${icon}</div>` : ''}
-      <h3 class="text-lg font-semibold text-dark-text mb-2">${title}</h3>
-      <p class="text-sm text-dark-muted mb-4">${description}</p>
+      <h3 class="text-lg font-semibold text-theme-ink mb-2">${title}</h3>
+      <p class="text-sm text-theme-faded-ink mb-4">${description}</p>
       ${actions.length > 0 ? `
         <div class="flex gap-2">
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-gray-800 text-dark-text hover:bg-accent-red hover:text-white'}"
+                     ${action.className || 'bg-theme-sand text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}>
               ${action.label}

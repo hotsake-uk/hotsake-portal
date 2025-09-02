@@ -9,16 +9,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-bg': '#2a2a2a',
-        'dark-sidebar': '#1a1a1a',
-        'dark-text': '#e0e0e0',
-        'dark-muted': '#999999',
-        'accent-red': '#ef4444',
-        'accent-teal': '#4ECDC4',
-        'accent-yellow': '#FFD93D',
-        'accent-navy': '#2A3D66',
-        'accent-coral': '#FF6B6B',
-        'accent-sage': '#95B99C',
+        // Theme colors that reference CSS variables
+        'theme-paper': 'var(--paper)',
+        'theme-ink': 'var(--ink)',
+        'theme-faded-ink': 'var(--faded-ink)',
+        'theme-accent': 'var(--accent)',
+        'theme-coral': 'var(--coral)',
+        'theme-mint': 'var(--mint)',
+        'theme-mustard': 'var(--mustard)',
+        'theme-navy': 'var(--navy)',
+        'theme-blush': 'var(--blush)',
+        'theme-sage': 'var(--sage)',
+        'theme-sand': 'var(--sand)',
       },
       fontFamily: {
         'spectral': ['Spectral', 'Georgia', 'serif'],

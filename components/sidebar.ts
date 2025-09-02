@@ -1,5 +1,5 @@
 /**
- * Sidebar navigation component - Dark theme inspired by blog
+ * Sidebar navigation component with theme support
  */
 
 export interface NavItem {
@@ -21,19 +21,19 @@ const defaultNavItems: NavItem[] = [
 ];
 
 /**
- * Elegant dark sidebar component
+ * Elegant sidebar component with theme switcher
  */
 export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: SidebarProps = {}): string {
   return `
-    <aside class="w-64 bg-dark-sidebar border-r border-gray-800 flex flex-col h-screen">
+    <aside class="w-64 bg-theme-accent border-r border-theme-faded-ink/20 flex flex-col h-screen transition-colors duration-300">
       <!-- Logo/Title Section -->
-      <div class="p-6 border-b border-gray-800">
+      <div class="p-6 border-b border-theme-faded-ink/20">
         <div class="flex items-center gap-3 mb-6">
           <!-- Geometric accent shape -->
-          <div class="w-10 h-10 bg-gradient-to-br from-accent-yellow to-accent-coral rounded-tl-2xl rounded-br-2xl opacity-80"></div>
+          <div class="w-10 h-10 bg-gradient-to-br from-theme-mustard to-theme-coral rounded-tl-2xl rounded-br-2xl opacity-80"></div>
           <h1 class="text-xl font-bold">
-            <span class="text-dark-text">HotSake</span>
-            <span class="text-accent-red ml-1">Portal</span>
+            <span class="text-theme-ink">HotSake</span>
+            <span class="text-theme-coral ml-1">Portal</span>
           </h1>
         </div>
       </div>
@@ -50,8 +50,8 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
                  hx-push-url="true"
                  class="block px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200
                         ${isActive 
-                          ? 'bg-gray-800 text-dark-text' 
-                          : 'text-dark-muted hover:text-dark-text hover:bg-gray-800/50'
+                          ? 'bg-theme-sand text-theme-ink' 
+                          : 'text-theme-faded-ink hover:text-theme-ink hover:bg-theme-sand/50'
                         }">
                 ${item.label}
               </a>
@@ -61,51 +61,55 @@ export function Sidebar({ currentPath = '/', navItems = defaultNavItems }: Sideb
       </nav>
       
       <!-- Theme Selector -->
-      <div class="p-4 border-t border-gray-800">
-        <select class="w-full px-3 py-2 bg-gray-800 text-dark-text text-sm rounded-lg border border-gray-700 
-                       focus:outline-none focus:ring-2 focus:ring-accent-red focus:border-transparent
-                       transition-all duration-200 cursor-pointer">
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
+      <div class="p-4 border-t border-theme-faded-ink/20">
+        <select class="theme-selector w-full px-3 py-2 bg-theme-sand text-theme-ink text-sm rounded-lg 
+                       border border-theme-faded-ink/20 focus:outline-none focus:ring-2 
+                       focus:ring-theme-coral focus:border-transparent transition-all duration-200 cursor-pointer"
+                onchange="window.setTheme(this.value)">
+          <option value="gruvbox-dark">Gruvbox Dark</option>
+          <option value="paper">Paper</option>
         </select>
       </div>
       
-      <!-- Filter Tags Section (like your blog) -->
-      <div class="p-4 border-t border-gray-800">
-        <h3 class="text-xs font-semibold text-dark-muted uppercase tracking-wider mb-3">Filter by tags</h3>
+      <!-- Filter Tags Section -->
+      <div class="p-4 border-t border-theme-faded-ink/20">
+        <h3 class="text-xs font-semibold text-theme-faded-ink uppercase tracking-wider mb-3">Filter by tags</h3>
         <div class="flex flex-wrap gap-2">
-          <button class="px-3 py-1 text-xs rounded-full bg-gray-800 text-dark-muted hover:bg-accent-red hover:text-white transition-all duration-200">
+          <button class="px-3 py-1 text-xs rounded-full bg-theme-sand text-theme-faded-ink 
+                         hover:bg-theme-coral hover:text-theme-paper transition-all duration-200">
             #personal
           </button>
-          <button class="px-3 py-1 text-xs rounded-full bg-gray-800 text-dark-muted hover:bg-accent-red hover:text-white transition-all duration-200">
+          <button class="px-3 py-1 text-xs rounded-full bg-theme-sand text-theme-faded-ink 
+                         hover:bg-theme-coral hover:text-theme-paper transition-all duration-200">
             #tech
           </button>
-          <button class="px-3 py-1 text-xs rounded-full bg-gray-800 text-dark-muted hover:bg-accent-red hover:text-white transition-all duration-200">
+          <button class="px-3 py-1 text-xs rounded-full bg-theme-sand text-theme-faded-ink 
+                         hover:bg-theme-coral hover:text-theme-paper transition-all duration-200">
             #music
           </button>
         </div>
       </div>
       
       <!-- Recent Activity / Archive -->
-      <div class="p-4 border-t border-gray-800 max-h-64 overflow-y-auto custom-scrollbar">
-        <h3 class="text-xs font-semibold text-dark-muted uppercase tracking-wider mb-3">Recent Activity</h3>
+      <div class="p-4 border-t border-theme-faded-ink/20 max-h-64 overflow-y-auto custom-scrollbar">
+        <h3 class="text-xs font-semibold text-theme-faded-ink uppercase tracking-wider mb-3">Recent Activity</h3>
         <div class="space-y-2">
           <div class="text-xs">
-            <div class="text-dark-muted">Today - 14:30</div>
-            <div class="text-dark-text hover:text-accent-red cursor-pointer transition-colors">Blog post published</div>
+            <div class="text-theme-faded-ink">Today - 14:30</div>
+            <div class="text-theme-ink hover:text-theme-coral cursor-pointer transition-colors">Blog post published</div>
           </div>
           <div class="text-xs">
-            <div class="text-dark-muted">Yesterday - 09:15</div>
-            <div class="text-dark-text hover:text-accent-red cursor-pointer transition-colors">JamControl event created</div>
+            <div class="text-theme-faded-ink">Yesterday - 09:15</div>
+            <div class="text-theme-ink hover:text-theme-coral cursor-pointer transition-colors">JamControl event created</div>
           </div>
         </div>
       </div>
       
       <!-- Footer with geometric accent -->
-      <div class="relative p-4 border-t border-gray-800">
+      <div class="relative p-4 border-t border-theme-faded-ink/20">
         <!-- Decorative shape -->
-        <div class="absolute -top-6 right-4 w-8 h-8 bg-accent-coral opacity-20 transform rotate-45"></div>
-        <div class="text-xs text-dark-muted">
+        <div class="absolute -top-6 right-4 w-8 h-8 bg-theme-coral opacity-20 transform rotate-45"></div>
+        <div class="text-xs text-theme-faded-ink">
           v1.0.0 • © 2024
         </div>
       </div>
