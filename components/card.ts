@@ -1,5 +1,5 @@
 /**
- * Card components with inverted theme colors
+ * Card components with semantic theming
  */
 
 export interface CardProps {
@@ -18,7 +18,7 @@ export interface CardAction {
 }
 
 /**
- * Elegant card component with paper background
+ * Elegant card component with semantic colors
  */
 export function Card({ title, content, className = '', actions = [] }: CardProps): string {
   const htmxAttrString = (attrs?: Record<string, string>) => {
@@ -29,9 +29,9 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
   };
 
   return `
-    <div class="bg-theme-paper border border-theme-faded-ink/20 rounded-lg p-6 transition-colors duration-300 ${className}">
-      <h3 class="text-lg font-semibold text-theme-ink mb-3">${title}</h3>
-      <div class="text-theme-faded-ink">
+    <div class="bg-card border border-border rounded-lg p-6 transition-colors duration-300 ${className}">
+      <h3 class="text-lg font-semibold text-text-primary mb-3">${title}</h3>
+      <div class="text-text-secondary">
         ${content}
       </div>
       ${actions.length > 0 ? `
@@ -39,7 +39,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-theme-accent text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
+                     ${action.className || 'bg-surface text-text-primary hover:bg-accent-primary hover:text-background'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}
               ${htmxAttrString(action.htmxAttrs)}>
@@ -53,7 +53,7 @@ export function Card({ title, content, className = '', actions = [] }: CardProps
 }
 
 /**
- * Statistics card component with paper background
+ * Statistics card component with semantic colors
  */
 export interface StatCardProps {
   value: string | number;
@@ -64,21 +64,21 @@ export interface StatCardProps {
 
 export function StatCard({ value, label, trend, className = '' }: StatCardProps): string {
   const trendIcon = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '';
-  const trendColor = trend === 'up' ? 'text-theme-mint' : trend === 'down' ? 'text-theme-coral' : '';
+  const trendColor = trend === 'up' ? 'text-accent-secondary' : trend === 'down' ? 'text-accent-primary' : '';
 
   return `
-    <div class="bg-theme-paper border border-theme-faded-ink/20 rounded-lg p-4 transition-colors duration-300 ${className}">
+    <div class="bg-card border border-border rounded-lg p-4 transition-colors duration-300 ${className}">
       <div class="flex items-baseline gap-2">
-        <span class="text-3xl font-bold text-theme-ink">${value}</span>
+        <span class="text-3xl font-bold text-text-primary">${value}</span>
         ${trendIcon ? `<span class="${trendColor} text-lg">${trendIcon}</span>` : ''}
       </div>
-      <div class="text-sm text-theme-faded-ink mt-1">${label}</div>
+      <div class="text-sm text-text-secondary mt-1">${label}</div>
     </div>
   `;
 }
 
 /**
- * Tool card component with paper background
+ * Tool card component with semantic colors
  */
 export interface ToolCardProps {
   title: string;
@@ -90,23 +90,23 @@ export interface ToolCardProps {
 
 export function ToolCard({ title, description, icon, actions = [], status = 'active' }: ToolCardProps): string {
   const statusColors = {
-    active: 'border-theme-faded-ink/20',
-    inactive: 'border-theme-faded-ink/20 opacity-60',
-    warning: 'border-theme-mustard'
+    active: 'border-border',
+    inactive: 'border-border opacity-60',
+    warning: 'border-accent-warning'
   };
 
   return `
-    <div class="bg-theme-paper border ${statusColors[status]} rounded-lg p-6 hover:border-theme-coral 
+    <div class="bg-card border ${statusColors[status]} rounded-lg p-6 hover:border-accent-primary 
                 transition-all duration-300">
       ${icon ? `<div class="text-2xl mb-3">${icon}</div>` : ''}
-      <h3 class="text-lg font-semibold text-theme-ink mb-2">${title}</h3>
-      <p class="text-sm text-theme-faded-ink mb-4">${description}</p>
+      <h3 class="text-lg font-semibold text-text-primary mb-2">${title}</h3>
+      <p class="text-sm text-text-secondary mb-4">${description}</p>
       ${actions.length > 0 ? `
         <div class="flex gap-2">
           ${actions.map(action => `
             <button 
               class="px-3 py-1.5 text-sm rounded-lg transition-all duration-200
-                     ${action.className || 'bg-theme-accent text-theme-ink hover:bg-theme-coral hover:text-theme-paper'}"
+                     ${action.className || 'bg-surface text-text-primary hover:bg-accent-primary hover:text-background'}"
               ${action.url ? `hx-get="${action.url}"` : ''}
               ${action.onClick ? `onclick="${action.onClick}"` : ''}>
               ${action.label}

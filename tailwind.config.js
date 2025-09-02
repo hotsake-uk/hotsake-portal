@@ -9,18 +9,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Theme colors that reference CSS variables
-        'theme-paper': 'var(--paper)',
-        'theme-ink': 'var(--ink)',
-        'theme-faded-ink': 'var(--faded-ink)',
-        'theme-accent': 'var(--accent)',
-        'theme-coral': 'var(--coral)',
-        'theme-mint': 'var(--mint)',
-        'theme-mustard': 'var(--mustard)',
-        'theme-navy': 'var(--navy)',
-        'theme-blush': 'var(--blush)',
-        'theme-sage': 'var(--sage)',
-        'theme-sand': 'var(--sand)',
+        // Semantic color names that reference CSS variables
+        'background': 'var(--background)',
+        'surface': 'var(--surface)',
+        'card': 'var(--card)',
+        'text-primary': 'var(--text-primary)',
+        'text-secondary': 'var(--text-secondary)',
+        'border': 'var(--border)',
+        'hover': 'var(--hover)',
+        'accent-primary': 'var(--accent-primary)',
+        'accent-secondary': 'var(--accent-secondary)',
+        'accent-warning': 'var(--accent-warning)',
+        'accent-info': 'var(--accent-info)',
+        'accent-muted': 'var(--accent-muted)',
+        'accent-success': 'var(--accent-success)',
       },
       fontFamily: {
         'spectral': ['Spectral', 'Georgia', 'serif'],

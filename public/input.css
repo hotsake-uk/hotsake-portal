@@ -6,49 +6,76 @@
 @tailwind utilities;
 
 @layer base {
-  /* Paper theme (light) */
+  /* Paper theme (light) - matches your blog */
   :root[data-theme="paper"] {
-    --paper: #FBF8F3;
-    --ink: #1A1A1A;
-    --faded-ink: #5A5A5A;
-    --accent: #E8E2D5;
-    --coral: #FF6B6B;
-    --mint: #4ECDC4;
-    --mustard: #FFD93D;
-    --navy: #2A3D66;
-    --blush: #FFB4A2;
-    --sage: #95B99C;
-    --sand: #F4EDE4;
+    /* Core backgrounds */
+    --background: #FBF8F3;  /* Main page background (paper) */
+    --surface: #E8E2D5;     /* Sidebar/header background (accent) */
+    --card: #FBF8F3;        /* Card background (paper) */
+    
+    /* Text colors */
+    --text-primary: #1A1A1A;   /* Main text (ink) */
+    --text-secondary: #5A5A5A; /* Secondary text (faded-ink) */
+    
+    /* Interactive elements */
+    --border: #E8E2D5;      /* Borders (accent) */
+    --hover: #F4EDE4;       /* Hover states (sand) */
+    
+    /* Accent colors */
+    --accent-primary: #FF6B6B;   /* Primary accent (coral) */
+    --accent-secondary: #4ECDC4; /* Secondary accent (mint) */
+    --accent-warning: #FFD93D;   /* Warning (mustard) */
+    --accent-info: #2A3D66;      /* Info (navy) */
+    --accent-muted: #FFB4A2;     /* Muted accent (blush) */
+    --accent-success: #95B99C;   /* Success (sage) */
   }
 
-  /* Gruvbox Dark theme */
+  /* Gruvbox Dark theme - matches your blog */
   :root[data-theme="gruvbox-dark"] {
-    --paper: #282828;
-    --ink: #ebdbb2;
-    --faded-ink: #a89984;
-    --accent: #3c3836;
-    --coral: #fb4934;
-    --mint: #8ec07c;
-    --mustard: #fabd2f;
-    --navy: #458588;
-    --blush: #d3869b;
-    --sage: #689d6a;
-    --sand: #3c3836;
+    /* Core backgrounds */
+    --background: #282828;  /* Main page background */
+    --surface: #3c3836;     /* Sidebar/header background */
+    --card: #282828;        /* Card background */
+    
+    /* Text colors */
+    --text-primary: #ebdbb2;   /* Main text */
+    --text-secondary: #a89984; /* Secondary text */
+    
+    /* Interactive elements */
+    --border: #3c3836;      /* Borders */
+    --hover: #3c3836;       /* Hover states */
+    
+    /* Accent colors */
+    --accent-primary: #fb4934;   /* Primary accent (coral) */
+    --accent-secondary: #8ec07c; /* Secondary accent (mint) */
+    --accent-warning: #fabd2f;   /* Warning (mustard) */
+    --accent-info: #458588;      /* Info (navy) */
+    --accent-muted: #d3869b;     /* Muted accent (blush) */
+    --accent-success: #689d6a;   /* Success (sage) */
   }
 
   /* Default to gruvbox-dark if no theme is set */
   :root {
-    --paper: #282828;
-    --ink: #ebdbb2;
-    --faded-ink: #a89984;
-    --accent: #3c3836;
-    --coral: #fb4934;
-    --mint: #8ec07c;
-    --mustard: #fabd2f;
-    --navy: #458588;
-    --blush: #d3869b;
-    --sage: #689d6a;
-    --sand: #3c3836;
+    /* Core backgrounds */
+    --background: #282828;
+    --surface: #3c3836;
+    --card: #282828;
+    
+    /* Text colors */
+    --text-primary: #ebdbb2;
+    --text-secondary: #a89984;
+    
+    /* Interactive elements */
+    --border: #3c3836;
+    --hover: #3c3836;
+    
+    /* Accent colors */
+    --accent-primary: #fb4934;
+    --accent-secondary: #8ec07c;
+    --accent-warning: #fabd2f;
+    --accent-info: #458588;
+    --accent-muted: #d3869b;
+    --accent-success: #689d6a;
   }
   
   html {
@@ -56,7 +83,7 @@
   }
   
   body {
-    @apply font-spectral bg-theme-paper text-theme-ink transition-colors duration-300;
+    @apply font-spectral bg-background text-text-primary transition-colors duration-300;
   }
 }
 
@@ -64,7 +91,7 @@
   /* Custom scrollbar */
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: var(--faded-ink) transparent;
+    scrollbar-color: var(--text-secondary) transparent;
   }
   
   .custom-scrollbar::-webkit-scrollbar {
@@ -76,11 +103,11 @@
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--faded-ink);
+    background: var(--text-secondary);
     border-radius: 3px;
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--ink);
+    background: var(--text-primary);
   }
 }
